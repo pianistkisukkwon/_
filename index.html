@@ -93,21 +93,87 @@
 <section id="termine" class="section" style="background:#000;">
     <h2>Konzerttermine</h2>
     <table class="schedule-table">
-        <tbody>
-            <tr><td class="date-col">02. April, 17:00</td><td>Klavierabend<br><small>Bad Füssing, BVK (Bayerischer Versorgungsverband)</small></td></tr>
-            <tr><td class="date-col">05. April, 19:30</td><td>Tschaikowski: Klavierkonzert Nr. 1, Bad Füssing <a href="https://www.badfuessing.com/de/event/festkonzert-des-kurorchesters-bad-fuessing~18092" target="_blank" style="display: inline-block; background-color: #2b5797; color: #fff; text-decoration: none; font-size: 0.75rem; font-weight: bold; padding: 3px 9px; border-radius: 4px; margin-left: 8px; vertical-align: middle;">Info & tickets </a></td></tr>
+        <tbody id="upcoming-tbody"></tbody>
+    </table>
 
-            <tr><td class="date-col">04. Juni,   19:00</td><td>Klavier & Violine  Mit Robert bálint<br><small>L.v. Beethoven: Kreuzersonate u.a.<br><small></small>Passau , Redoute</small></td></tr>
-            <tr><td class="date-col">28. Juni,   17:00</td><td>Klavierabend Bielefeld, Thomaskirche <br><a href="https://christengemeinschaft.de/bielefeld/event/klavierkonzert-mit-kisuk-kwon/" class="info-btn" target="_blank" style="display: inline-block; background-color: #2b5a9e; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; margin-top: 8px; font-size: 14px; font-weight: bold;">Info</a>
-</td></tr>
-            <tr><td class="date-col">19. Juli,   17:00</td><td>Klavierabend (
-            Höxter, Jacob Pins Museum <br><a href="http://www.jacob-pins.de/?article_id=552&clang=0" class="info-btn" target="_blank" style="display: inline-block; background-color: #2b5a9e; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; margin-top: 8px; font-size: 14px; font-weight: bold;">Info</a>
-</td></tr>         <tr>
-          <td class="date-col">12. Sept, 17:00</td>
-          <td>Klavier und Gesang<br>Mit Boyoung Lee<br>Oelde Kunstsalon<br><a href="https://www.haus-wiegelmann.de/veranstaltungen-und-veranstaltungsbilder/vorschau/" class="info-btn" target="_blank" style="display: inline-block; background-color: #2b5a9e; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; margin-top: 8px; font-size: 14px; font-weight: bold;">Info</a></td>
-        </tr> <tr><td class="date-col">01. November, 11:00</td><td>Matinee – Neue Musik<br>Nikolaus Brass: <i>Sieben letzten Lieder</i> (Uraufführung) u.a.<br>Passau, EW-Saal</td></tr>
+    <div id="archiv-wrapper" style="margin-top: 50px; display: none;">
+        <h3 style="font-size: 1.2rem; color: #aaa; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 8px;">Vergangene Konzerte</h3>
+        <table class="schedule-table" style="opacity: 0.85;">
+            <tbody id="past-tbody"></tbody>
+        </table>
+        <div id="archiv-pagination" style="margin-top: 20px; text-align: center;"></div>
+    </div>
 
-  <tr><td class="date-col">25. Dezember, 19:30</td><td>Weihnachtskonzert<br>W.A. Mozart: Klavierkonzert Nr. 11 F-Dur KV 413, Bad Füssing <a href="https://www.badfuessing.com/event-detailseite/cmq05y4rb0bus1la0i1aldz30/cmvhcoy7l03121t82yjoptcxr" target="_blank" style="display: inline-block; background-color: #2b5797; color: #fff; text-decoration: none; font-size: 0.75rem; font-weight: bold; padding: 3px 9px; border-radius: 4px; margin-left: 8px; vertical-align: middle;">Info & Tickets</a></td></tr>
+    <table style="display:none;">
+        <tbody id="all-concerts-source">
+            <tr data-date="2026-04-02"><td class="date-col">02. April 2026, 17:00</td><td>Klavierabend<br><small>Bad Füssing, BVK (Bayerischer Versorgungsverband)</small></td></tr>
+            <tr data-date="2026-04-05"><td class="date-col">05. April 2026, 19:30</td><td>Tschaikowski: Klavierkonzert Nr. 1, Bad Füssing <a href="https://www.badfuessing.com/de/event/festkonzert-des-kurorchesters-bad-fuessing~18092" target="_blank" style="display: inline-block; background-color: #2b5797; color: #fff; text-decoration: none; font-size: 0.75rem; font-weight: bold; padding: 3px 9px; border-radius: 4px; margin-left: 8px; vertical-align: middle;">Info & Tickets</a></td></tr>
+            <tr data-date="2026-06-04"><td class="date-col">04. Juni 2026, 19:00</td><td>Klavier & Violine Mit Robert Bálint<br><small>L.v. Beethoven: Kreuzersonate u.a.<br>Passau, Redoute</small></td></tr>
+            <tr data-date="2026-06-28"><td class="date-col">28. Juni 2026, 17:00</td><td>Klavierabend, Bielefeld, Thomaskirche <a href="https://christengemeinschaft.de/bielefeld/event/klavierkonzert-mit-kisuk-kwon/" target="_blank" style="display: inline-block; background-color: #2b5797; color: #fff; text-decoration: none; font-size: 0.75rem; font-weight: bold; padding: 3px 9px; border-radius: 4px; margin-left: 8px; vertical-align: middle;">Info</a></td></tr>
+            <tr data-date="2026-07-19"><td class="date-col">19. Juli 2026, 17:00</td><td>Klavierabend, Höxter, Jacob Pins Museum <a href="http://www.jacob-pins.de/?article_id=552&clang=0" target="_blank" style="display: inline-block; background-color: #2b5797; color: #fff; text-decoration: none; font-size: 0.75rem; font-weight: bold; padding: 3px 9px; border-radius: 4px; margin-left: 8px; vertical-align: middle;">Info</a></td></tr>
+            <tr data-date="2026-09-12"><td class="date-col">12. September 2026, 17:00</td><td>Klavier und Gesang – Mit Boyoung Lee<br><small>Oelde, Kunstsalon</small> <a href="https://www.haus-wiegelmann.de/veranstaltungen-und-veranstaltungsbilder/vorschau/" target="_blank" style="display: inline-block; background-color: #2b5797; color: #fff; text-decoration: none; font-size: 0.75rem; font-weight: bold; padding: 3px 9px; border-radius: 4px; margin-left: 8px; vertical-align: middle;">Info</a></td></tr>
+            <tr data-date="2026-11-01"><td class="date-col">01. November 2026, 11:00</td><td>Matinee – Neue Musik<br><small>Nikolaus Brass: <i>Sieben letzten Lieder</i> (Uraufführung) u.a.<br>Passau, EW-Saal</small></td></tr>
+            <tr data-date="2026-12-25"><td class="date-col">25. Dezember 2026, 19:30</td><td>Weihnachtskonzert<br><small>W.A. Mozart: Klavierkonzert Nr. 11 F-Dur KV 413, Bad Füssing</small> <a href="https://www.badfuessing.com/event-detailseite/cmq05y4rb0bus1la0i1aldz30/cmvhcoy7l03121t82yjoptcxr" target="_blank" style="display: inline-block; background-color: #2b5797; color: #fff; text-decoration: none; font-size: 0.75rem; font-weight: bold; padding: 3px 9px; border-radius: 4px; margin-left: 8px; vertical-align: middle;">Info & Tickets</a></td></tr>
+        </tbody>
+    </table>
+</section>
+
+<script>
+(function() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const rows = Array.from(document.querySelectorAll('#all-concerts-source tr'));
+    const upcoming = [];
+    const past = [];
+
+    rows.forEach(row => {
+        const dateStr = row.getAttribute('data-date');
+        const concertDate = new Date(dateStr + 'T00:00:00');
+        if (concertDate >= today) {
+            upcoming.push({ date: concertDate, el: row.cloneNode(true) });
+        } else {
+            past.push({ date: concertDate, el: row.cloneNode(true) });
+        }
+    });
+
+    upcoming.sort((a, b) => a.date - b.date);
+    past.sort((a, b) => b.date - a.date);
+
+    const upcomingTbody = document.getElementById('upcoming-tbody');
+    if (upcoming.length === 0) {
+        upcomingTbody.innerHTML = '<tr><td colspan="2" style="color:#888; padding:15px 0;">Aktuell sind keine kommenden Termine eingetragen.</td></tr>';
+    } else {
+        upcoming.forEach(item => upcomingTbody.appendChild(item.el));
+    }
+
+    if (past.length > 0) {
+        document.getElementById('archiv-wrapper').style.display = 'block';
+        const perPage = 3;
+        const totalPages = Math.ceil(past.length / perPage);
+        const pastTbody = document.getElementById('past-tbody');
+        const paginationDiv = document.getElementById('archiv-pagination');
+
+        function renderPastPage(page) {
+            pastTbody.innerHTML = '';
+            const start = (page - 1) * perPage;
+            past.slice(start, start + perPage).forEach(item => pastTbody.appendChild(item.el));
+
+            paginationDiv.innerHTML = '';
+            if (totalPages > 1) {
+                for (let i = 1; i <= totalPages; i++) {
+                    const btn = document.createElement('button');
+                    btn.textContent = i;
+                    btn.style.cssText = `margin: 0 4px; padding: 5px 11px; border: 1px solid #444; border-radius: 4px; cursor: pointer; font-weight: bold; background: ${i === page ? '#2b5797' : '#111'}; color: #fff;`;
+                    btn.onclick = () => renderPastPage(i);
+                    paginationDiv.appendChild(btn);
+                }
+            }
+        }
+        renderPastPage(1);
+    }
+})();
+</script>
 
        
         </tbody>
